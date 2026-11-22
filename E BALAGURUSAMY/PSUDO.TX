@@ -1,0 +1,16 @@
+START
+    DISPLAY "ENTER first number"
+    INPUT numberOne
+
+    IF numberONE <= 0
+        DISPLAY"WRONG INPUT"
+        
+    DISPLAY "Enter second number"
+    INPUT numberTwo
+
+    SET MULTIPLICATION = numberOne = numberTwo
+
+    DISPLAY "Multiplication is : ", MULTIPLICATION
+
+    FOR number IN NUMBERS DO
+        //More pseudo code will comr here.....    
