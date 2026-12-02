@@ -4,10 +4,6 @@
     OBJECTIVE:
 
 */
-
-
-
-
 #include <stdio.h>
 int main()
 {
