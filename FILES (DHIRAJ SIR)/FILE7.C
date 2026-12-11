@@ -1,3 +1,9 @@
+/* 
+    AUTHOR:- KUSH
+    DOC:- 11/12/2026
+    OBJECTIVE:-
+*/
+
 #include <stdio.h>
 
 int main()
