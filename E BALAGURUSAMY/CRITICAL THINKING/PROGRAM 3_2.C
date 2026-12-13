@@ -24,13 +24,13 @@ int main()
     // Decorative frame
     printf("\n***************************************************\n");
 
-    printf("*\n");
+    printf("*                                                    *\n");
 
     printf("* Welcome, %s!\n", name);
 
-    printf("* You are %d years old.\n", age);
+    printf("* You are %d years old.\n", age                          );
 
-    printf("*\n");
+    printf("*                                                    *\n");
 
     printf("***************************************************\n");
 
