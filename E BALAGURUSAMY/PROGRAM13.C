@@ -1,71 +1,96 @@
 #include <stdio.h>
 
 #define MAX_STUDENTS 3
-#define MAX_NAME 50
+#define SUBJECT 3
 
 int main()
 {
-    char name[MAX_STUDENTS][MAX_NAME];
-    float grade[MAX_STUDENTS];
-    int choice, count = 0, i;
 
-    do
+    char names[MAX_STUDENTS][30];
+    int marks[MAX_STUDENTS][SUBJECT];
+    int choice;
+    int studentCount = 0;
+    int i, j;
+
+    while (1)
     {
-        printf("\n===== STUDENT GRADEBOOK =====\n");
-        printf("1. Add Student\n");
-        printf("2. Display Students\n");
-        printf("3. Exit\n");
 
-        printf("Enter your choice: ");
+        printf("\n STUDENT GRADEBOOK\n");
+        printf("1. Add Student\n 2. Display Grades\n 3. Exit\n");
+        printf("Enter a choice : ");
         scanf("%d", &choice);
 
-        switch (choice)
+        if (choice == 1)
         {
-        case 1:
-            if (count < MAX_STUDENTS)
+
+            // Add student code will come here.
+
+            if (studentCount >= MAX_STUDENTS)
             {
-                printf("Enter student name: ");
-                scanf(" %49[^\n]", name[count]);
 
-                printf("Enter student grade: ");
-                scanf("%f", &grade[count]);
+                printf("Only 3 students are allowed to be added.\n");
+            }
+            else
+            {
 
-                count++;
+                printf("Enter Student First Name : ");
+                scanf("%29s", names[studentCount]);
+
+                for (j = 0; j < SUBJECT; j++)
+                {
+
+                    printf("Enter marks for Subject %d : ", j + 1);
+                    scanf("%d", &marks[studentCount][j]);
+                }
+
+                studentCount++;
 
                 printf("Student added successfully!\n");
             }
+        }
+        else if (choice == 2)
+        {
+
+            // Display Grades code will come here.
+
+            if (studentCount == 0)
+            {
+
+                printf("No students added yet.\n");
+            }
             else
             {
-                printf("Gradebook is full!\n");
-            }
-            break;
 
-        case 2:
-            if (count == 0)
-            {
-                printf("No student records found!\n");
-            }
-            else
-            {
-                printf("\n--- Student Records ---\n");
+                printf("\n--- STUDENT GRADES ---\n");
 
-                for (i = 0; i < count; i++)
+                for (i = 0; i < studentCount; i++)
                 {
-                    printf("\nName: %s", name[i]);
-                    printf("\nGrade: %.2f\n", grade[i]);
+
+                    printf("\nStudent Name: %s\n", names[i]);
+
+                    for (j = 0; j < SUBJECT; j++)
+                    {
+
+                        printf("Subject %d Marks: %d\n",
+                               j + 1, marks[i][j]);
+                    }
                 }
             }
-            break;
-
-        case 3:
-            printf("Exiting program...\n");
-            break;
-
-        default:
-            printf("Invalid choice!\n");
         }
+        else if (choice == 3)
+        {
 
-    } while (choice != 3);
+            // Exit the program
+
+            printf("Exiting Student Gradebook...\n");
+            break;
+        }
+        else
+        {
+
+            printf("Invalid choice! Please try again.\n");
+        }
+    }
 
     return 0;
 }
